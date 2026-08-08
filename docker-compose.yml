@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: itv_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secretpassword
+      POSTGRES_DB: itv_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  web:
+    build: .
+    container_name: itv_fastapi
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - POSTGRES_SERVER=db
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=secretpassword
+      - POSTGRES_DB=itv_db
+      - DATABASE_URL=postgresql+asyncpg://postgres:secretpassword@db:5432/itv_db
+      - SECRET_KEY=dev_secret_key_itv_app_2026_super_secure_random_hash
+    depends_on:
+      - db
+    volumes:
+      - .:/app
+      - media_data:/app/media
+
+volumes:
+  postgres_data:
+  media_data:
