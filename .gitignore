@@ -23,6 +23,3 @@ uploads/
 
 # Docker
 .docker/
-
-#Misc
-*.example
