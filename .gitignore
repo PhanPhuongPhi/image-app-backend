@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# Environment variables
+.env
+
+# Media uploads (Local fallback)
+media/
+uploads/
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.swp
+
+# Docker
+.docker/
+
+#Misc
+*.example
